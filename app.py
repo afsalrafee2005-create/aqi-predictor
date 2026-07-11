@@ -298,7 +298,7 @@ with tab2:
 # ── FOOTER ────────────────────────────────────────────────────────
 st.markdown("""
 <div class="footer">
-    <p>Project by <span>Afsal CM · Anand Antony · Adith P R · Adnan Sherali · Adhityan K · Abhinav T</span></p>
+    <p>Project by <span>Afsal CM · Anand Antony · Adith P R </span></p>
     <p><span>Nehru College of Engineering and Research</span> · Dataset: Global Air Pollution Dataset, Kaggle</p>
 </div>
 """, unsafe_allow_html=True)
