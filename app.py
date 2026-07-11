@@ -15,20 +15,15 @@ st.set_page_config(
     layout="wide"
 )
 
-# Custom CSS for professional look
+# Custom CSS
 st.markdown("""
 <style>
-    /* Main background */
     .stApp {
         background: linear-gradient(135deg, #0a1628 0%, #1a2d4e 50%, #0d2137 100%);
     }
-    
-    /* Hide streamlit default elements */
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
     header {visibility: hidden;}
-    
-    /* Hero section */
     .hero {
         background: linear-gradient(135deg, #065A82 0%, #1C7293 50%, #0D9488 100%);
         padding: 40px;
@@ -49,8 +44,6 @@ st.markdown("""
         font-size: 1.1em;
         margin-top: 10px;
     }
-    
-    /* Stat cards */
     .stat-row {
         display: flex;
         gap: 15px;
@@ -77,8 +70,6 @@ st.markdown("""
         font-size: 0.85em;
         margin-top: 4px;
     }
-    
-    /* Input card */
     .input-card {
         background: rgba(255,255,255,0.06);
         border: 1px solid rgba(255,255,255,0.12);
@@ -87,156 +78,86 @@ st.markdown("""
         backdrop-filter: blur(10px);
         margin-bottom: 20px;
     }
-    .input-card h3 {
-        color: white;
-        margin-bottom: 5px;
-    }
+    .input-card h3 { color: white; margin-bottom: 5px; }
     .input-card p {
         color: rgba(255,255,255,0.6);
         font-size: 0.9em;
         margin-bottom: 20px;
     }
-    
-    /* Result cards */
     .result-good {
         background: linear-gradient(135deg, #065A1A, #0D9448);
-        border-radius: 16px;
-        padding: 25px;
-        text-align: center;
-        margin-top: 20px;
-        box-shadow: 0 10px 40px rgba(13,148,72,0.3);
+        border-radius: 16px; padding: 25px; text-align: center;
+        margin-top: 20px; box-shadow: 0 10px 40px rgba(13,148,72,0.3);
     }
     .result-moderate {
         background: linear-gradient(135deg, #5A4500, #B8860B);
-        border-radius: 16px;
-        padding: 25px;
-        text-align: center;
-        margin-top: 20px;
-        box-shadow: 0 10px 40px rgba(184,134,11,0.3);
+        border-radius: 16px; padding: 25px; text-align: center;
+        margin-top: 20px; box-shadow: 0 10px 40px rgba(184,134,11,0.3);
     }
     .result-unhealthy {
         background: linear-gradient(135deg, #5A1500, #B84400);
-        border-radius: 16px;
-        padding: 25px;
-        text-align: center;
-        margin-top: 20px;
-        box-shadow: 0 10px 40px rgba(184,68,0,0.3);
+        border-radius: 16px; padding: 25px; text-align: center;
+        margin-top: 20px; box-shadow: 0 10px 40px rgba(184,68,0,0.3);
     }
     .result-sensitive {
         background: linear-gradient(135deg, #5A2D00, #E07000);
-        border-radius: 16px;
-        padding: 25px;
-        text-align: center;
-        margin-top: 20px;
-        box-shadow: 0 10px 40px rgba(224,112,0,0.3);
+        border-radius: 16px; padding: 25px; text-align: center;
+        margin-top: 20px; box-shadow: 0 10px 40px rgba(224,112,0,0.3);
     }
     .result-very-unhealthy {
         background: linear-gradient(135deg, #3A0050, #800080);
-        border-radius: 16px;
-        padding: 25px;
-        text-align: center;
-        margin-top: 20px;
-        box-shadow: 0 10px 40px rgba(128,0,128,0.3);
+        border-radius: 16px; padding: 25px; text-align: center;
+        margin-top: 20px; box-shadow: 0 10px 40px rgba(128,0,128,0.3);
     }
     .result-hazardous {
         background: linear-gradient(135deg, #1A0000, #8B0000);
-        border-radius: 16px;
-        padding: 25px;
-        text-align: center;
-        margin-top: 20px;
-        box-shadow: 0 10px 40px rgba(139,0,0,0.5);
+        border-radius: 16px; padding: 25px; text-align: center;
+        margin-top: 20px; box-shadow: 0 10px 40px rgba(139,0,0,0.5);
     }
     .result-category {
-        color: white;
-        font-size: 2em;
-        font-weight: 800;
-        margin: 10px 0 5px 0;
+        color: white; font-size: 2em; font-weight: 800; margin: 10px 0 5px 0;
     }
-    .result-advice {
-        color: rgba(255,255,255,0.85);
-        font-size: 0.95em;
-        margin-top: 10px;
-    }
-    
-    /* NLP response card */
+    .result-advice { color: rgba(255,255,255,0.85); font-size: 0.95em; margin-top: 10px; }
     .nlp-response {
         background: rgba(13, 148, 136, 0.15);
         border: 1px solid rgba(13, 148, 136, 0.4);
-        border-radius: 16px;
-        padding: 25px;
-        margin-top: 20px;
-        color: white;
+        border-radius: 16px; padding: 25px; margin-top: 20px; color: white;
     }
-    .nlp-response h4 {
-        color: #4DD9AC;
-        margin-bottom: 10px;
-    }
-
-    /* Tab styling */
+    .nlp-response h4 { color: #4DD9AC; margin-bottom: 10px; }
     .stTabs [data-baseweb="tab-list"] {
-        gap: 8px;
-        background: rgba(255,255,255,0.05);
-        border-radius: 12px;
-        padding: 5px;
+        gap: 8px; background: rgba(255,255,255,0.05);
+        border-radius: 12px; padding: 5px;
     }
     .stTabs [data-baseweb="tab"] {
-        color: rgba(255,255,255,0.6);
-        border-radius: 8px;
-        font-weight: 600;
+        color: rgba(255,255,255,0.6); border-radius: 8px; font-weight: 600;
     }
     .stTabs [aria-selected="true"] {
-        background: rgba(13, 148, 136, 0.3) !important;
-        color: white !important;
+        background: rgba(13, 148, 136, 0.3) !important; color: white !important;
     }
-    
-    /* Input styling */
     .stNumberInput input, .stTextInput input, .stTextArea textarea {
         background: rgba(255,255,255,0.08) !important;
         border: 1px solid rgba(255,255,255,0.2) !important;
-        color: white !important;
-        border-radius: 10px !important;
+        color: white !important; border-radius: 10px !important;
     }
-    label {
-        color: rgba(255,255,255,0.8) !important;
-        font-weight: 500 !important;
-    }
-    
-    /* Button */
+    label { color: rgba(255,255,255,0.8) !important; font-weight: 500 !important; }
     .stButton button {
         background: linear-gradient(135deg, #065A82, #0D9488) !important;
-        color: white !important;
-        border: none !important;
-        border-radius: 12px !important;
-        font-weight: 700 !important;
-        font-size: 1em !important;
-        padding: 12px !important;
-        transition: all 0.3s ease !important;
+        color: white !important; border: none !important;
+        border-radius: 12px !important; font-weight: 700 !important;
+        font-size: 1em !important; padding: 12px !important;
         box-shadow: 0 4px 20px rgba(6,90,130,0.4) !important;
     }
-    .stButton button:hover {
-        transform: translateY(-2px) !important;
-        box-shadow: 0 8px 30px rgba(6,90,130,0.6) !important;
-    }
-    
-    /* Footer */
     .footer {
         background: rgba(255,255,255,0.04);
         border: 1px solid rgba(255,255,255,0.08);
-        border-radius: 12px;
-        padding: 20px;
-        text-align: center;
-        margin-top: 40px;
-        color: rgba(255,255,255,0.5);
-        font-size: 0.85em;
+        border-radius: 12px; padding: 20px; text-align: center;
+        margin-top: 40px; color: rgba(255,255,255,0.5); font-size: 0.85em;
     }
-    .footer span {
-        color: rgba(255,255,255,0.8);
-        font-weight: 600;
-    }
+    .footer span { color: rgba(255,255,255,0.8); font-weight: 600; }
 </style>
 """, unsafe_allow_html=True)
 
-# ── HERO SECTION ──────────────────────────────────────────────────
+# ── HERO ──────────────────────────────────────────────────────────
 st.markdown("""
 <div class="hero">
     <h1>🌍 Air Quality Predictor</h1>
@@ -270,7 +191,7 @@ with tab1:
     st.markdown("""
     <div class="input-card">
         <h3>Enter Pollutant AQI Values</h3>
-        <p>Input the concentration values for each pollutant to get an instant AQI category prediction from our trained Random Forest model.</p>
+        <p>Input the concentration values for each pollutant to get an instant AQI category prediction.</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -308,11 +229,11 @@ with tab1:
         }
         advice_map = {
             "Good": "✅ Air quality is satisfactory. Enjoy your outdoor activities freely!",
-            "Moderate": "⚠️ Air quality is acceptable. Unusually sensitive people should consider limiting prolonged outdoor exertion.",
-            "Unhealthy for Sensitive Groups": "⚠️ Sensitive groups should reduce prolonged outdoor exertion. Others can continue normal activity.",
-            "Unhealthy": "🚨 Everyone may begin to experience health effects. Limit outdoor activity where possible.",
+            "Moderate": "⚠️ Air quality is acceptable. Sensitive people should limit outdoor exertion.",
+            "Unhealthy for Sensitive Groups": "⚠️ Sensitive groups should reduce prolonged outdoor exertion.",
+            "Unhealthy": "🚨 Everyone may experience health effects. Limit outdoor activity.",
             "Very Unhealthy": "🚨 Health alert — everyone should avoid prolonged outdoor exertion.",
-            "Hazardous": "🆘 Emergency conditions. Everyone should avoid all outdoor activity and stay indoors!"
+            "Hazardous": "🆘 Emergency conditions. Stay indoors and avoid all outdoor activity!"
         }
 
         css_class = class_map.get(category, "result-good")
@@ -332,27 +253,23 @@ with tab2:
     st.markdown("""
     <div class="input-card">
         <h3>AI Air Quality Assistant</h3>
-        <p>Describe the air conditions around you in plain English. Our AI will read your description and provide an expert health assessment.</p>
+        <p>Describe the air conditions around you in plain English. Our AI will provide an expert health assessment.</p>
     </div>
     """, unsafe_allow_html=True)
 
     user_text = st.text_area(
         "Describe the air conditions:",
-        placeholder='e.g. "The PM2.5 is very high today, CO seems moderate and visibility is low due to smog"',
+        placeholder='e.g. "The PM2.5 is very high today and CO is moderate"',
         height=130
     )
-
-    groq_key = st.text_input("🔑 Groq API Key:", type="password", placeholder="Enter your Groq API key")
 
     if st.button("🤖 Analyze Air Quality", use_container_width=True):
         if not user_text:
             st.warning("Please enter a description of the air conditions.")
-        elif not groq_key:
-            st.warning("Please enter your Groq API key.")
         else:
             with st.spinner("🌍 Analyzing air conditions..."):
                 try:
-                    client = Groq(api_key=groq_key)
+                    client = Groq(api_key=st.secrets["GROQ_API_KEY"])
                     response = client.chat.completions.create(
                         model="llama-3.3-70b-versatile",
                         messages=[
@@ -376,12 +293,12 @@ with tab2:
                     </div>
                     """, unsafe_allow_html=True)
                 except Exception as e:
-                    st.error(f"Error connecting to Groq API. Please check your API key.")
+                    st.error("Something went wrong. Please try again.")
 
 # ── FOOTER ────────────────────────────────────────────────────────
 st.markdown("""
 <div class="footer">
-    <p>Project by <span>Afsal CM · Anand Antony · Adith P R ·  T</span></p>
+    <p>Project by <span>Afsal CM · Anand Antony · Adith P R · Adnan Sherali · Adhityan K · Abhinav T</span></p>
     <p><span>Nehru College of Engineering and Research</span> · Dataset: Global Air Pollution Dataset, Kaggle</p>
 </div>
 """, unsafe_allow_html=True)
